@@ -234,7 +234,7 @@ Write for someone who just wants to install the mod, then for someone searching 
 ## Release
 
 Row versions are `<mod_version>+mc<minecraft>` inside the jar metadata, and the jar file adds
-the loader: `tab-list-fabric-2.2.0+mc1.21.11.jar`. `mod_version` itself stays `2.2.0` unless a
+the loader: `tab-list-fabric-2.3.0+mc1.21.11.jar`. `mod_version` itself stays `2.2.0` unless a
 build forces a bump.
 
 A release is: `./gradlew clean build` green, `scripts/smoke-all.py` green on all eight rows, then
