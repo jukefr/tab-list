@@ -233,13 +233,24 @@ Write for someone who just wants to install the mod, then for someone searching 
 
 ## Release
 
-Row versions are `<mod_version>+mc<minecraft>` inside the jar metadata, and the jar file adds
-the loader: `tab-list-fabric-2.3.0+mc1.21.11.jar`. `mod_version` itself stays `2.2.0` unless a
-build forces a bump.
+A release is one version, one commit, one tag:
 
-A release is: `./gradlew clean build` green, `scripts/smoke-all.py` green on all eight rows, then
-the jars published per loader with **exact** game versions on Modrinth (NeoForge especially:
-`["1.21.1"]`, not a range) and the older series archived, not deleted.
+```bash
+JAVA_HOME=/usr/lib/jvm/java-25-openjdk ./gradlew clean build      # eight jars
+python3 scripts/smoke-all.py --work-dir ~/.cache/mod-smoke/rel    # eight rows green
+gh release create <version> --target main --title <version> \
+    --notes-file <notes> */targets/*/build/libs/*.jar             # skip *-sources.jar
+```
+
+One GitHub release per version carries all eight jars. On Modrinth the same eight jars become
+eight versions, because a Modrinth version is one file for one loader on one game version — the
+matrix does not reduce that count, it just makes them all come from one commit. List the **exact**
+game versions that `scripts/smoke-all.py` actually launched, never the range the jar declares: a
+jar that claims `>=26.2 <26.4` was only proven on 26.3. Fabric versions declare
+`fabric-api` (`P7dR8mSH`) as a required dependency; NeoForge versions need none.
+
+Versions already published stay listed. Archive a version only when it is genuinely broken, never
+because a newer one exists — someone on an older Minecraft still needs the jar that matches it.
 
 Everything outward — `git push`, `gh release`, a Modrinth upload — needs the boss's go-ahead in
 the moment. Builds, tests and commits are local and free.
