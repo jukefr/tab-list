@@ -6,14 +6,18 @@ import fr.juke.util.TextFormatter;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundTabListPacket;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.network.chat.Component;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+/**
+ * Fabric entrypoint. The tab list is pushed from the server tick, so the same class is what a
+ * singleplayer world runs as well: this mod ships {@code "environment": "*"}.
+ */
 public class FabricTab implements ModInitializer {
-    public static final Logger LOGGER = LogManager.getLogger(FabricTab.class);
+    public static final Logger LOGGER = LoggerFactory.getLogger(FabricTab.class);
 
     private static int updateTimer;
 

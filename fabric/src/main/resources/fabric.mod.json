@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contact": {},
+  "license": "GPLv3.0",
+  "icon": "assets/fabric-tab/icon.png",
+  "environment": "${environment}",
+  "entrypoints": {
+    "main": [
+      "${mod_package}.FabricTab"
+    ],
+    "client": [],
+    "server": []
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "java": ">=${java_version}",
+    "minecraft": "${minecraft_range}",
+    "fabric-api": "*"
+  }
+}
