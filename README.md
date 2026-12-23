@@ -29,8 +29,8 @@ send a message of the day when players join. No client mod is required.
 2. Download the jar for your Minecraft version and loader from
    [Modrinth](https://modrinth.com/mod/tab) or
    [GitHub Releases](https://github.com/jukefr/tab-list/releases). The file name says which
-   build it is: `tab-list-fabric-2.4.0+mc1.21.11.jar` or
-   `tab-list-neoforge-2.4.0+mc26.4.jar`.
+   build it is: `tab-list-fabric-2.4.1+mc1.21.11.jar` or
+   `tab-list-neoforge-2.4.1+mc26.4.1.jar`.
 3. Put the jar in your server's `mods/` folder.
 4. On Fabric, also install [Fabric API](https://modrinth.com/mod/fabric-api).
 5. Start the server. The config file is created at `config/fabric-tab.json`.
@@ -46,12 +46,12 @@ send a message of the day when players join. No client mod is required.
 | Fabric | `tab-list-fabric-<version>+mc1.21.11.jar` | 1.21.11 |
 | Fabric | `tab-list-fabric-<version>+mc26.1.2.jar` | 26.1.2 |
 | Fabric | `tab-list-fabric-<version>+mc26.3.jar` | 26.2 – 26.3 |
-| Fabric | `tab-list-fabric-<version>+mc26.4.jar` | 26.4 |
+| Fabric | `tab-list-fabric-<version>+mc26.4.1.jar` | 26.4, 26.4.1 |
 | NeoForge | `tab-list-neoforge-<version>+mc1.21.1.jar` | 1.21.1 |
 | NeoForge | `tab-list-neoforge-<version>+mc1.21.11.jar` | 1.21.11 |
 | NeoForge | `tab-list-neoforge-<version>+mc26.1.2.jar` | 26.1.2 |
 | NeoForge | `tab-list-neoforge-<version>+mc26.3.jar` | 26.2 – 26.3 |
-| NeoForge | `tab-list-neoforge-<version>+mc26.4.jar` | 26.4 |
+| NeoForge | `tab-list-neoforge-<version>+mc26.4.1.jar` | 26.4, 26.4.1 |
 
 Pick the jar that names your loader and your Minecraft version. Nothing else is needed: the
 old `fabric-tab-*.jar` files you may still have in a `mods/` folder are the same mod under its
